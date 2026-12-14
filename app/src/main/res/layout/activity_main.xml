@@ -1,78 +1,242 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#06070A"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:fillViewport="true">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="NewPilot"
-        android:textColor="#C6FF3D"
-        android:textSize="28sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="24dp"
-        android:text="Status: Disconnected"
-        android:textColor="#AAAAAA"
-        android:textSize="14sp" />
-
-    <EditText
-        android:id="@+id/etHost"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Local Server IP (e.g. 127.0.0.1 or 192.168.1.5)"
-        android:inputType="textUri"
-        android:text="127.0.0.1"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#666666" />
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <EditText
-        android:id="@+id/etPort"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:hint="SOCKS5 Port (e.g. 1080)"
-        android:inputType="number"
-        android:text="1080"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#666666" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="NewPilot Pro"
+            android:textColor="#C6FF3D"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/etUser"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:hint="Username (Optional)"
-        android:inputType="text"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#666666" />
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Status: Disconnected"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
 
-    <EditText
-        android:id="@+id/etPass"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:hint="Password (Optional)"
-        android:inputType="textPassword"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#666666" />
+        <TextView
+            android:id="@+id/tvStats"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="16dp"
+            android:text="Traffic: Idle"
+            android:textColor="#8E96A4"
+            android:textSize="12sp" />
 
-    <Button
-        android:id="@+id/btnToggle"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="28dp"
-        android:backgroundTint="#C6FF3D"
-        android:text="CONNECT"
-        android:textColor="#06070A"
-        android:textStyle="bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TUNNEL PROTOCOL"
+            android:textColor="#C6FF3D"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
-</LinearLayout>
+        <RadioGroup
+            android:id="@+id/rgProtocol"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbSocks5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="SOCKS5"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rbWireGuard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="WireGuard"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rbOpenVpn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="OpenVPN"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <LinearLayout
+            android:id="@+id/layoutSocks5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/etHost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Local Server IP (e.g. 127.0.0.1)"
+                android:inputType="textUri"
+                android:text="127.0.0.1"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666666" />
+
+            <EditText
+                android:id="@+id/etPort"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="SOCKS5 Port (e.g. 1080)"
+                android:inputType="number"
+                android:text="1080"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666666" />
+
+            <EditText
+                android:id="@+id/etUser"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Username (Optional)"
+                android:inputType="text"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666666" />
+
+            <EditText
+                android:id="@+id/etPass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Password (Optional)"
+                android:inputType="textPassword"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666666" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutConfig"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnImportFile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#1E222B"
+                android:text="IMPORT .CONF / .OVPN FILE"
+                android:textColor="#C6FF3D" />
+
+            <EditText
+                android:id="@+id/etRawConfig"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_marginTop="8dp"
+                android:background="#11141B"
+                android:gravity="top|start"
+                android:hint="Paste .conf or .ovpn profile here..."
+                android:inputType="textMultiLine"
+                android:padding="10dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666666"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="SPLIT TUNNELING &amp; IP ROTATION (SHIZUKU)"
+            android:textColor="#C6FF3D"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etExcludedApps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="Bypass Apps (comma-separated, e.g. com.termux)"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#666666"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etAutoRotateMin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Auto IP Rotation Interval in Minutes (0 = off)"
+            android:inputType="number"
+            android:text="0"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#666666"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvShizukuStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Shizuku: Checking..."
+            android:textColor="#AAAAAA"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnShizukuAuth"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#1E222B"
+                android:text="GRANT SHIZUKU"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnRotateNow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#1E222B"
+                android:text="ROTATE IP NOW"
+                android:textColor="#C6FF3D"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnToggle"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#C6FF3D"
+            android:text="CONNECT"
+            android:textColor="#06070A"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

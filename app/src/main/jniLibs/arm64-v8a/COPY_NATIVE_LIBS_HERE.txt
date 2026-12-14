@@ -1,0 +1,6 @@
+From AutoPilot.zip -> lib/arm64-v8a/, copy these files into this folder:
+1. libhev-socks5-tunnel.so (SOCKS5 engine)
+2. libwg-go.so (WireGuard / AmneziaWG engine)
+3. libwg.so
+4. libwg-quick.so
+5. libovpn3.so

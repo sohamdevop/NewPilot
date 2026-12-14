@@ -1,0 +1,3 @@
+From AutoPilot.zip -> assets/, copy:
+1. pie_openvpn.arm64-v8a (OpenVPN executable binary)
+into this folder (app/src/main/assets/).
